@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RKM CONSULTANCE | Extensions, Apps & Developer Hub</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --green: #238636;
+      --amber: #d29922;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    /* Header & Hero */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 1.3rem; font-weight: 800; letter-spacing: 1px; color: var(--text); }
+    .brand span { color: var(--accent); }
+    .nav-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .nav-btn:hover { border-color: var(--accent); }
+
+    .hero { text-align: center; padding: 60px 20px; }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 14px; }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 28px; font-size: 1.1rem; }
+    .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    h2 { font-size: 1.5rem; margin: 40px 0 20px; border-left: 4px solid var(--accent); padding-left: 12px; }
+
+    /* Project Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .card h3 { font-size: 1.2rem; }
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .badge-live { background: rgba(35, 134, 54, 0.2); color: #3fb950; border: 1px solid #238636; }
+    .badge-local { background: rgba(210, 153, 34, 0.2); color: #e3b341; border: 1px solid #d29922; }
+    .badge-collab { background: rgba(47, 129, 247, 0.2); color: #58a6ff; border: 1px solid #2f81f7; }
+
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .tech-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tag {
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .card-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Status Bar */
+    .status-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .status-box span { color: var(--muted); font-size: 0.9rem; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Navigation -->
+    <header>
+      <div class="brand">RKM <span>CONSULTANCE</span></div>
+      <a href="https://github.com" target="_blank" class="nav-btn">GitHub Profile ↗</a>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <h1>Practical Browser Extensions & Web Apps</h1>
+      <p>Building lightweight Chrome tools, productivity utilities, and collaborative web solutions—tracked transparently through open Git workflows.</p>
+      <div class="cta-group">
+        <a href="#extensions" class="btn-primary">Explore Extensions</a>
+        <a href="https://github.com" target="_blank" class="btn-secondary">Track My Git Activity</a>
+      </div>
+    </section>
+
+    <!-- Featured Extensions -->
+    <h2 id="extensions">Featured Chrome Extensions</h2>
+    <div class="grid">
+
+      <!-- Extension 1: my-first-extension -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <h3>My First Extension</h3>
+            <span class="badge badge-live">v1.0 • On GitHub</span>
+          </div>
+          <p>A Manifest V3 browser utility designed for instant page color customization and rapid site navigation directly from the toolbar.</p>
+          <div class="tech-tags">
+            <span class="tag">Manifest V3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Chrome Scripting API</span>
+          </div>
+        </div>
+        <a href="https://github.com/my-first-extension" target="_blank" class="card-link">View Source & Version Log →</a>
+      </div>
+
+      <!-- Extension 2: My Tab Vault -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <h3>My Tab Vault</h3>
+            <span class="badge badge-local">Local Build</span>
+          </div>
+          <p>A fast session and tab manager built to save, organize, and restore active browser workspaces locally without clutter.</p>
+          <div class="tech-tags">
+            <span class="tag">Chrome Tabs API</span>
+            <span class="tag">Local Storage</span>
+            <span class="tag">HTML/CSS</span>
+          </div>
+        </div>
+        <span class="card-link" style="color: var(--muted);">Active Local Build (GitHub Repo Coming Soon)</span>
+      </div>
+
+    </div>
+
+    <!-- Collaborative & Learning Section -->
+    <h2>Collaborations & Developer Journey</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <h3>Team Builds & Shared Repos</h3>
+            <span class="badge badge-collab">Multi-Dev</span>
+          </div>
+          <p>Co-developing web applications and extension modules alongside fellow developers using Git branches, pull requests, and peer code reviews.</p>
+        </div>
+        <a href="https://github.com?tab=repositories" target="_blank" class="card-link">Browse All Repositories →</a>
+      </div>
+    </div>
+
+    <!-- Live Status Bar -->
+    <div class="status-box">
+      <div>
+        <strong>Currently Building:</strong> Connecting custom web hubs to Manifest V3 extensions & expanding Chrome Storage features.
+      </div>
+      <span>Updated: Nov 2026</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      &copy; 2026 RKM CONSULTANCE. Built & hosted via GitHub Pages.
+    </footer>
+  </div>
+
+</body>
+</html>
