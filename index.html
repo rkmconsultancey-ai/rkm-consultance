@@ -3,97 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RKM CONSULTANCE | Accounting & Web Development</title>
+  <title>RKM CONSULTANCE | Accounting, Tax & Systems Engineering</title>
+  <!-- Canonical Domain Link (RFC 1035 / SEO Compliant) -->
+  <link rel="canonical" href="https://rkmconsultance.com">
   <style>
     :root {
-      --bg-dark: #1e242b;
-      --bg-light: #f4f6f8;
-      --primary: #2563eb;
-      --text-main: #1f2937;
-      --text-muted: #6b7280;
+      --bg-primary: #0f172a;
+      --bg-surface: #ffffff;
+      --bg-page: #f1f5f9;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg-light); color: var(--text-main); line-height: 1.6; }
-    header { background: var(--bg-dark); color: #fff; text-align: center; padding: 3.5rem 1.5rem; }
-    .brand-logo {
-      width: 110px; height: 110px; border-radius: 50%; object-fit: cover;
-      border: 3px solid var(--primary); margin-bottom: 1rem; background: #fff;
+    body { background: var(--bg-page); color: var(--text-dark); line-height: 1.6; }
+    nav {
+      background: var(--bg-primary); color: #fff; padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #1e293b;
     }
-    header h1 { font-size: 2rem; letter-spacing: 0.5px; }
-    header p.subtitle { color: #cbd5e1; font-size: 1.1rem; margin-top: 0.25rem; }
-    header p.location { color: #94a3b8; font-size: 0.95rem; margin-top: 0.5rem; }
+    nav .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.5px; }
+    nav .links a { color: #cbd5e1; text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; }
+    nav .links a:hover { color: #fff; }
+    header {
+      background: var(--bg-primary); color: #fff; text-align: center;
+      padding: 4rem 1.5rem;
+    }
+    .avatar {
+      width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--accent); margin-bottom: 1rem; background: #fff;
+    }
+    header h1 { font-size: 2.1rem; margin-bottom: 0.35rem; }
+    header p { color: #94a3b8; max-width: 600px; margin: 0 auto 1.5rem; }
     .btn {
-      display: inline-block; margin-top: 1.25rem; padding: 0.65rem 1.5rem;
-      background: var(--primary); color: #fff; text-decoration: none;
-      border-radius: 6px; font-weight: 600; transition: background 0.2s;
+      display: inline-block; padding: 0.7rem 1.5rem; background: var(--accent);
+      color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600;
     }
-    .btn:hover { background: #1d4ed8; }
-    main { max-width: 960px; margin: 2rem auto; padding: 0 1.5rem; }
-    .card { background: #fff; border-radius: 10px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 2rem; }
-    h2 { font-size: 1.4rem; margin-bottom: 1rem; border-bottom: 2px solid var(--bg-light); padding-bottom: 0.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-    .service-box { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.25rem; }
-    .service-box h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 0.5rem; }
-    .project-link { display: inline-block; margin-top: 0.75rem; color: var(--primary); text-decoration: none; font-weight: 500; font-size: 0.9rem; }
-    footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; }
+    .btn:hover { background: var(--accent-hover); }
+    main { max-width: 1000px; margin: 2.5rem auto; padding: 0 1.5rem; }
+    .section-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 2rem; margin-bottom: 2rem;
+    }
+    h2 { font-size: 1.35rem; margin-bottom: 1.25rem; color: var(--text-dark); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; }
+    .item { border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
+    .item h3 { color: var(--accent); font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .item p { color: var(--text-muted); font-size: 0.92rem; }
+    .badge {
+      display: inline-block; background: #dbeafe; color: #1e40af;
+      font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem;
+      border-radius: 999px; margin-bottom: 0.75rem;
+    }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.88rem; }
   </style>
 </head>
 <body>
 
+  <nav>
+    <div class="brand">RKM CONSULTANCE</div>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#compliance">Compliance</a>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </nav>
+
   <header>
-    <!-- Automatically fetches your GitHub profile photo as the brand logo -->
-    <img src="https://github.com" alt="RKM Consultance Logo" class="brand-logo">
+    <img src="https://github.com.png" alt="Richard Muhoro Profile" class="avatar">
     <h1>RKM CONSULTANCE</h1>
-    <p class="subtitle">Richard Muhoro • Accountant & Web Developer</p>
-    <p class="location">📍 Nairobi & Thika, Kenya</p>
-    <a href="https://github.com" target="_blank" class="btn">View GitHub Profile</a>
+    <p>Strategic Accounting, KRA Tax Compliance, and Custom Web & ERP Software Engineering in Nairobi & Thika, Kenya.</p>
+    <a href="https://rkmconsultance.com" class="btn">rkmconsultance.com</a>
   </header>
 
   <main>
-    <section class="card">
-      <h2>Core Services</h2>
+    <section id="services" class="section-card">
+      <h2>Core Practice Areas</h2>
       <div class="grid">
-        <div class="service-box">
-          <h3>Accounting & Bookkeeping</h3>
-          <p>Core ledger design, financial reconciliation, audit preparation, and structured reporting in Kshs.</p>
+        <div class="item">
+          <h3>Accounting & Ledger Architecture</h3>
+          <p>Structured bookkeeping, reconciliation workflows, and variance-tracked financial reporting in Kshs.</p>
         </div>
-        <div class="service-box">
-          <h3>Tax & Compliance</h3>
-          <p>KRA iTax filing, eTIMS invoicing setup, VAT analysis, and statutory compliance management.</p>
+        <div class="item">
+          <h3>Statutory & Tax Compliance</h3>
+          <p>KRA iTax filings, eTIMS/TIMS integration, VAT analysis, and NSSF compliance administration.</p>
         </div>
-        <div class="service-box">
-          <h3>Web & ERP Solutions</h3>
-          <p>Custom web dashboards, Odoo integrations, browser extensions, and automated data workflows.</p>
+        <div class="item">
+          <h3>Web & Systems Integration</h3>
+          <p>Custom client portals, Odoo ERP configurations, and automated data pipelines.</p>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Featured GitHub Projects</h2>
+    <section id="compliance" class="section-card">
+      <span class="badge">Standards & Governance</span>
+      <h2>Technical & Regulatory Alignment</h2>
       <div class="grid">
-        <div class="service-box">
-          <h3>RKM-Vaulter</h3>
-          <p>Local-first browser extension for saving, organizing, searching, and restoring tabs.</p>
-          <a href="https://github.com/RKM-Vaulter" target="_blank" class="project-link">View Repository →</a>
+        <div class="item">
+          <h3>RFC 1034 / 1035 DNS</h3>
+          <p>Configured with valid apex and subdomain routing (`rkmconsultance.com`) and TLS certificate enforcement.</p>
         </div>
-        <div class="service-box">
-          <h3>LedgerVault Engine</h3>
-          <p>Structured utility for organizing bookmarks and financial data workflows.</p>
-          <a href="https://github.com/ledgervault-engine" target="_blank" class="project-link">View Repository →</a>
-        </div>
-        <div class="service-box">
-          <h3>Excel Registration App</h3>
-          <p>Streamlined data capture and spreadsheet registration system.</p>
-          <a href="https://github.com/excel-registration-app" target="_blank" class="project-link">View Repository →</a>
+        <div class="item">
+          <h3>ISO/IEC 27001 & 40500</h3>
+          <p>Aligned with information security best practices and semantic HTML5 accessibility standards.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 RKM CONSULTANCE • Managed by Richard Muhoro</p>
-    <p>Contact: <a href="mailto:rkmconsultancey@gmail.com">rkmconsultancey@gmail.com</a> | +254 722 918 866</p>
+    <p>© 2026 RKM CONSULTANCE • Richard Muhoro • <a href="https://rkmconsultance.com">rkmconsultance.com</a></p>
+    <p>Email: rkmconsultancey@gmail.com | Tel: +254 722 918 866</p>
   </footer>
 
 </body>
 </html>
+
