@@ -3,229 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RKM CONSULTANCE | Extensions, Apps & Developer Hub</title>
+  <title>RKM CONSULTANCE | Accounting & Web Development</title>
   <style>
     :root {
-      --bg: #0d1117;
-      --card: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #2f81f7;
-      --green: #238636;
-      --amber: #d29922;
+      --bg-dark: #1e242b;
+      --bg-light: #f4f6f8;
+      --primary: #2563eb;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 20px;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+    header { background: var(--bg-dark); color: #fff; text-align: center; padding: 3.5rem 1.5rem; }
+    .brand-logo {
+      width: 110px; height: 110px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--primary); margin-bottom: 1rem; background: #fff;
     }
-
-    .container { max-width: 960px; margin: 0 auto; }
-
-    /* Header & Hero */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
+    header h1 { font-size: 2rem; letter-spacing: 0.5px; }
+    header p.subtitle { color: #cbd5e1; font-size: 1.1rem; margin-top: 0.25rem; }
+    header p.location { color: #94a3b8; font-size: 0.95rem; margin-top: 0.5rem; }
+    .btn {
+      display: inline-block; margin-top: 1.25rem; padding: 0.65rem 1.5rem;
+      background: var(--primary); color: #fff; text-decoration: none;
+      border-radius: 6px; font-weight: 600; transition: background 0.2s;
     }
-    .brand { font-size: 1.3rem; font-weight: 800; letter-spacing: 1px; color: var(--text); }
-    .brand span { color: var(--accent); }
-    .nav-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .nav-btn:hover { border-color: var(--accent); }
-
-    .hero { text-align: center; padding: 60px 20px; }
-    .hero h1 { font-size: 2.5rem; margin-bottom: 14px; }
-    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 28px; font-size: 1.1rem; }
-    .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      padding: 12px 24px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .btn-secondary {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 12px 24px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    /* Section Headings */
-    h2 { font-size: 1.5rem; margin: 40px 0 20px; border-left: 4px solid var(--accent); padding-left: 12px; }
-
-    /* Project Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .card h3 { font-size: 1.2rem; }
-    .badge {
-      font-size: 0.75rem;
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-weight: 600;
-    }
-    .badge-live { background: rgba(35, 134, 54, 0.2); color: #3fb950; border: 1px solid #238636; }
-    .badge-local { background: rgba(210, 153, 34, 0.2); color: #e3b341; border: 1px solid #d29922; }
-    .badge-collab { background: rgba(47, 129, 247, 0.2); color: #58a6ff; border: 1px solid #2f81f7; }
-
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
-    .tech-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-    .tag {
-      background: var(--bg);
-      color: var(--muted);
-      font-size: 0.75rem;
-      padding: 4px 8px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-    }
-    .card-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-    .card-link:hover { text-decoration: underline; }
-
-    /* Status Bar */
-    .status-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
-      margin-top: 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .status-box span { color: var(--muted); font-size: 0.9rem; }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 60px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
+    .btn:hover { background: #1d4ed8; }
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1.5rem; }
+    .card { background: #fff; border-radius: 10px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 2rem; }
+    h2 { font-size: 1.4rem; margin-bottom: 1rem; border-bottom: 2px solid var(--bg-light); padding-bottom: 0.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .service-box { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.25rem; }
+    .service-box h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 0.5rem; }
+    .project-link { display: inline-block; margin-top: 0.75rem; color: var(--primary); text-decoration: none; font-weight: 500; font-size: 0.9rem; }
+    footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <!-- Top Navigation -->
-    <header>
-      <div class="brand">RKM <span>CONSULTANCE</span></div>
-      <a href="https://github.com" target="_blank" class="nav-btn">GitHub Profile ↗</a>
-    </header>
+  <header>
+    <!-- Automatically fetches your GitHub profile photo as the brand logo -->
+    <img src="https://github.com" alt="RKM Consultance Logo" class="brand-logo">
+    <h1>RKM CONSULTANCE</h1>
+    <p class="subtitle">Richard Muhoro • Accountant & Web Developer</p>
+    <p class="location">📍 Nairobi & Thika, Kenya</p>
+    <a href="https://github.com" target="_blank" class="btn">View GitHub Profile</a>
+  </header>
 
-    <!-- Hero Banner -->
-    <section class="hero">
-      <h1>Practical Browser Extensions & Web Apps</h1>
-      <p>Building lightweight Chrome tools, productivity utilities, and collaborative web solutions—tracked transparently through open Git workflows.</p>
-      <div class="cta-group">
-        <a href="#extensions" class="btn-primary">Explore Extensions</a>
-        <a href="https://github.com" target="_blank" class="btn-secondary">Track My Git Activity</a>
+  <main>
+    <section class="card">
+      <h2>Core Services</h2>
+      <div class="grid">
+        <div class="service-box">
+          <h3>Accounting & Bookkeeping</h3>
+          <p>Core ledger design, financial reconciliation, audit preparation, and structured reporting in Kshs.</p>
+        </div>
+        <div class="service-box">
+          <h3>Tax & Compliance</h3>
+          <p>KRA iTax filing, eTIMS invoicing setup, VAT analysis, and statutory compliance management.</p>
+        </div>
+        <div class="service-box">
+          <h3>Web & ERP Solutions</h3>
+          <p>Custom web dashboards, Odoo integrations, browser extensions, and automated data workflows.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Featured Extensions -->
-    <h2 id="extensions">Featured Chrome Extensions</h2>
-    <div class="grid">
-
-      <!-- Extension 1: my-first-extension -->
-      <div class="card">
-        <div>
-          <div class="card-header">
-            <h3>My First Extension</h3>
-            <span class="badge badge-live">v1.0 • On GitHub</span>
-          </div>
-          <p>A Manifest V3 browser utility designed for instant page color customization and rapid site navigation directly from the toolbar.</p>
-          <div class="tech-tags">
-            <span class="tag">Manifest V3</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Chrome Scripting API</span>
-          </div>
+    <section class="card">
+      <h2>Featured GitHub Projects</h2>
+      <div class="grid">
+        <div class="service-box">
+          <h3>RKM-Vaulter</h3>
+          <p>Local-first browser extension for saving, organizing, searching, and restoring tabs.</p>
+          <a href="https://github.com/RKM-Vaulter" target="_blank" class="project-link">View Repository →</a>
         </div>
-        <a href="https://github.com/my-first-extension" target="_blank" class="card-link">View Source & Version Log →</a>
-      </div>
-
-      <!-- Extension 2: My Tab Vault -->
-      <div class="card">
-        <div>
-          <div class="card-header">
-            <h3>My Tab Vault</h3>
-            <span class="badge badge-local">Local Build</span>
-          </div>
-          <p>A fast session and tab manager built to save, organize, and restore active browser workspaces locally without clutter.</p>
-          <div class="tech-tags">
-            <span class="tag">Chrome Tabs API</span>
-            <span class="tag">Local Storage</span>
-            <span class="tag">HTML/CSS</span>
-          </div>
+        <div class="service-box">
+          <h3>LedgerVault Engine</h3>
+          <p>Structured utility for organizing bookmarks and financial data workflows.</p>
+          <a href="https://github.com/ledgervault-engine" target="_blank" class="project-link">View Repository →</a>
         </div>
-        <span class="card-link" style="color: var(--muted);">Active Local Build (GitHub Repo Coming Soon)</span>
-      </div>
-
-    </div>
-
-    <!-- Collaborative & Learning Section -->
-    <h2>Collaborations & Developer Journey</h2>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <div class="card-header">
-            <h3>Team Builds & Shared Repos</h3>
-            <span class="badge badge-collab">Multi-Dev</span>
-          </div>
-          <p>Co-developing web applications and extension modules alongside fellow developers using Git branches, pull requests, and peer code reviews.</p>
+        <div class="service-box">
+          <h3>Excel Registration App</h3>
+          <p>Streamlined data capture and spreadsheet registration system.</p>
+          <a href="https://github.com/excel-registration-app" target="_blank" class="project-link">View Repository →</a>
         </div>
-        <a href="https://github.com?tab=repositories" target="_blank" class="card-link">Browse All Repositories →</a>
       </div>
-    </div>
+    </section>
+  </main>
 
-    <!-- Live Status Bar -->
-    <div class="status-box">
-      <div>
-        <strong>Currently Building:</strong> Connecting custom web hubs to Manifest V3 extensions & expanding Chrome Storage features.
-      </div>
-      <span>Updated: Nov 2026</span>
-    </div>
-
-    <!-- Footer -->
-    <footer>
-      &copy; 2026 RKM CONSULTANCE. Built & hosted via GitHub Pages.
-    </footer>
-  </div>
+  <footer>
+    <p>© 2026 RKM CONSULTANCE • Managed by Richard Muhoro</p>
+    <p>Contact: <a href="mailto:rkmconsultancey@gmail.com">rkmconsultancey@gmail.com</a> | +254 722 918 866</p>
+  </footer>
 
 </body>
 </html>
