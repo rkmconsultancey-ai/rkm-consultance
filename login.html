@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f3d3e">
+  <meta name="description" content="RKM CONSULTANCE practice login demonstration. No credentials are collected.">
+  <title>RKM CONSULTANCE | Demo Sign In</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --teal: #0f3d3e;
+      --teal-deep: #092b2c;
+      --ink: #172b2b;
+      --muted: #637575;
+      --line: #dce6e4;
+      --surface: #ffffff;
+      --page: #edf3f2;
+      --accent: #d8eee8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(216,238,232,.85), transparent 32%),
+        linear-gradient(145deg, var(--page), #f8fbfa);
+    }
+    .shell { width: 100%; max-width: 440px; }
+    .brand {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin: 0 0 22px; color: var(--teal); font-weight: 800; letter-spacing: .08em;
+      font-size: 15px;
+    }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 12px; color: white; background: var(--teal);
+      font-size: 16px; letter-spacing: 0;
+      box-shadow: 0 5px 14px rgba(15,61,62,.18);
+    }
+    .card {
+      background: var(--surface); border: 1px solid rgba(15,61,62,.08);
+      border-radius: 22px; padding: clamp(24px, 6vw, 38px);
+      box-shadow: 0 18px 55px rgba(19,54,52,.10);
+    }
+    .demo-banner {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 14px; margin-bottom: 25px;
+      border: 1px solid #efd99a; border-radius: 12px;
+      color: #654d12; background: #fff8e5; font-size: 12px; line-height: 1.5;
+    }
+    .demo-banner strong { display: block; font-size: 12px; letter-spacing: .06em; }
+    h1 { margin: 0 0 8px; color: var(--teal-deep); font-size: 27px; letter-spacing: -.04em; }
+    .intro { margin: 0 0 26px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    label { display: block; margin: 17px 0 7px; font-size: 13px; font-weight: 700; }
+    input {
+      display: block; width: 100%; min-height: 49px; padding: 12px 14px;
+      border: 1px solid var(--line); border-radius: 11px; outline: none;
+      color: var(--ink); background: #fbfdfc; font: inherit; font-size: 14px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,61,62,.10); }
+    .hint { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
+    button {
+      width: 100%; min-height: 50px; margin-top: 23px; border: 0;
+      border-radius: 11px; color: white; background: var(--teal);
+      font: inherit; font-size: 14px; font-weight: 750; cursor: pointer;
+      transition: background .15s, transform .15s;
+    }
+    button:hover { background: var(--teal-deep); }
+    button:active { transform: translateY(1px); }
+    .notice {
+      display: none; margin-top: 17px; padding: 12px 14px; border-radius: 10px;
+      color: #174d3d; background: #e8f6ef; font-size: 13px; line-height: 1.5;
+    }
+    .notice.visible { display: block; }
+    .footer { margin: 22px 0 0; color: var(--muted); text-align: center; font-size: 11px; line-height: 1.7; }
+    .footer strong { color: var(--teal); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand" aria-label="RKM CONSULTANCE">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>RKM CONSULTANCE</span>
+    </div>
+
+    <section class="card" aria-labelledby="page-title">
+      <div class="demo-banner" role="note">
+        <span aria-hidden="true">⚠️</span>
+        <div><strong>DEMO ONLY</strong>
+          Practice interface. This is not Gmail or a real account sign-in.
+          Do not enter a real password or personal information.
+        </div>
+      </div>
+
+      <h1 id="page-title">Sign in</h1>
+      <p class="intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+      <form id="demo-form" autocomplete="off">
+        <label for="demo-email">Email or username</label>
+        <input id="demo-email" name="demo-email" type="text"
+               placeholder="Lorem ipsum dolor sit amet"
+               autocomplete="off" spellcheck="false" required>
+        <p class="hint">Demo placeholder only — use fictional text.</p>
+
+        <label for="demo-password">Practice password</label>
+        <input id="demo-password" name="demo-password" type="password"
+               placeholder="Consectetur adipiscing elit"
+               autocomplete="new-password" required>
+        <p class="hint">This field is not read, stored, or transmitted.</p>
+
+        <label for="demo-extra">Additional placeholder</label>
+        <input id="demo-extra" name="demo-extra" type="text"
+               placeholder="Sed do eiusmod tempor incididunt"
+               autocomplete="off">
+
+        <button type="submit">Continue · Volgende</button>
+      </form>
+
+      <div class="notice" id="demo-notice" role="status" aria-live="polite">
+        Demo complete. No information was collected, saved, or sent.
+      </div>
+    </section>
+
+    <p class="footer">
+      <strong>RKM CONSULTANCE</strong><br>
+      Practice page · Educational demonstration only
+    </p>
+  </main>
+
+  <script>
+    document.getElementById("demo-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      // Intentionally do not read, store, log, or transmit any form values.
+      document.getElementById("demo-notice").classList.add("visible");
+    });
+  </script>
+</body>
+</html>
